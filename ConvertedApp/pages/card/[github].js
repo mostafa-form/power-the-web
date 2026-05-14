@@ -32,7 +32,9 @@ const { github } = router.query;
 
   useEffect(() => {
     if (embedCodeRef.current) {
-      embedCodeRef.current.innerHTML = `<a href="https://ptwa.vercel.app"><img src="${contributorCard}" width="400" alt="${github} Contributor Card"/></a>`;
+      // write the embed HTML into the textarea value rather than using innerHTML,
+      // so the browser does not parse/execute it. This prevents XSS from injecting active HTML.
+      embedCodeRef.current.value = `<a href="https://ptwa.vercel.app"><img src="${contributorCard}" width="400" alt="${github} Contributor Card"/></a>`;
     }
   }, [contributorCard, github])
 
